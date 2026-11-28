@@ -1,33 +1,45 @@
-### Corso introduttivo a R
+### Corso base di R per la gestione e analisi dei dati
 ### Obiettivo: importare, esplorare e pulire i dati (Moduli 1, 2 e 3)
 ### Autore: Marco Rossi
 ### Data di creazione: 10 dicembre 2026
 ### Data di ultimo aggiornamento: 11 dicembre 2026
 ### Contatto: marco.rossi@iss.it
 
+# Questa è la versione corretta dello script pulizia_dati.R.
+# Usala per confrontarla con il tuo script o per ripartire se qualcosa
+# non funziona: eseguita dall'inizio alla fine, crea dati_clean e lo salva.
+# Per aprire l'indice delle sezioni: Ctrl+Shift+O (Cmd+Shift+O su Mac).
+
 # Modulo 1 - Importazione ed esplorazione dei dati ========================
 
 # Caricamento pacchetti ---------------------------------------------------
+# p_load() installa i pacchetti mancanti e li carica tutti
 pacman::p_load(
-  rio, # importazione dati
-  skimr, # ottieni panoramica dei dati
-  janitor, # pulizia dati e tabelle
+  rio,       # importazione ed esportazione dei dati
+  skimr,     # panoramica dei dati
+  janitor,   # pulizia dei dati e tabelle
   lubridate, # lavorare con le date
-  epikit, # per creare categorie di età
-  gtsummary, # statistiche riassuntive, test e regressioni
-  tidyverse # gestione e visualizzazione dati
+  epikit,    # classi di età
+  gtsummary, # tabelle descrittive
+  tidyverse  # gestione e visualizzazione dei dati
 )
 
 
 # Importazione dati -------------------------------------------------------
+# il percorso parte dalla cartella del progetto (materiali_corso_R)
 dati_raw <- import("dati/dataset_esercitazione_raw.csv")
 
 # Esplorazione ------------------------------------------------------------
+# panoramica di tutte le variabili: classe, valori mancanti, distribuzione
 skim(dati_raw)
+
 
 # Modulo 2 - Pulizia e preparazione dei dati ==============================
 
 # Pulizia dei dati --------------------------------------------------------
+# Un'unica catena di comandi: si parte da dati_raw e ogni passaggio,
+# collegato dalla pipe %>%, lavora sul risultato del precedente.
+# Il risultato viene salvato in un nuovo oggetto, dati.
 dati <- dati_raw %>%
   # pulizia automatica dei nomi delle variabili
   clean_names() %>%
@@ -61,6 +73,7 @@ dati <- dati_raw %>%
   # conversione dell'età in numero
   mutate(age = as.numeric(age)) %>%
   # conversione delle date in classe Date
+  # (date_vacc è scritta in due formati diversi: anno-mese-giorno e giorno/mese/anno)
   mutate(
     date_event  = dmy(date_event),
     date_end_fu = dmy(date_end_fu),
@@ -69,23 +82,38 @@ dati <- dati_raw %>%
 
 
 # Verifica ----------------------------------------------------------------
+# Comandi di controllo, fuori dalla catena: per questo serve $ per indicare
+# in quale dataframe si trova la variabile.
+
+# righe rimosse e classi delle variabili
 nrow(dati_raw) - nrow(dati)
 str(dati)
+
+# modalità delle variabili categoriche
 dati %>% tabyl(region)
 dati %>% tabyl(sex)
 dati %>% tabyl(age_group)
 dati %>% tabyl(hiv_status)
+
+# intervalli di età e date
 range(dati$age, na.rm = TRUE)
 range(dati$date_vacc, na.rm = TRUE)
 range(dati$date_end_fu, na.rm = TRUE)
 range(dati$date_event, na.rm = TRUE)
+
+# valori mancanti in ogni variabile
 colSums(is.na(dati))
+
+# coerenza tra punteggio e classe di Charlson
 dati %>% tabyl(chrls_index, chrls_score)
 
 
-# Modulo 3 - Pulizia dei dati - avanzato  =================================
+# Modulo 3 - Pulizia dei dati: approfondimento ============================
 
 # Pulizia dei dati --------------------------------------------------------
+# Seconda catena: parte da dati (il risultato del Modulo 2), crea nuove
+# variabili, ricodifica i valori scritti in modi diversi ed esclude le
+# righe fuori studio. Il risultato finale è dati_clean.
 dati_clean <- dati %>%
   # variabile evento: 1 se c'è una data di evento, 0 altrimenti
   mutate(event = ifelse(is.na(date_event), 0, 1)) %>%
@@ -141,9 +169,14 @@ dati_clean <- dati %>%
 
 
 # Verifica ----------------------------------------------------------------
+# Controlli finali su dati_clean, prima di salvarlo.
+
+# righe rimosse, nomi e classi delle variabili
 nrow(dati) - nrow(dati_clean)
 names(dati_clean)
-str(dati_clean)
+sapply(dati_clean, class)
+
+# modalità delle variabili categoriche
 dati_clean %>% tabyl(region)
 dati_clean %>% tabyl(sex)
 dati_clean %>% tabyl(age_group)
@@ -151,10 +184,17 @@ dati_clean %>% tabyl(age_cat)
 dati_clean %>% tabyl(hiv_status)
 dati_clean %>% tabyl(hiv)
 dati_clean %>% tabyl(event)
+
+# durata del follow-up e valori mancanti
 range(dati_clean$fu_days)
 colSums(is.na(dati_clean))
 
 
 # Salvataggio dei dati puliti ---------------------------------------------
-# al posto di NOME scrivi il tuo nome, per esempio dati_clean_marco.rds
+# Il file .rds conserva le classi delle variabili (date, factor, numeri).
+# Al posto di NOME scrivi il tuo nome, per esempio dati_clean_MARCO.rds
 export(dati_clean, "dati/dati_clean_NOME.rds")
+
+
+# Area di prova -----------------------------------------------------------
+# Qui provi i comandi prima di aggiungerli alla catena (il contenuto può variare).
