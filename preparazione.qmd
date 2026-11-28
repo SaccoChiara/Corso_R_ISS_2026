@@ -2,6 +2,7 @@
 lang: it
 format:
   html:
+    format-links: false
     # nel sito il titolo e' il logo
     title: |
       ![](immagini/logo_dmi.png){width=3in}
