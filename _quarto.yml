@@ -74,6 +74,8 @@ website:
           - text: "Giorno 5"
           - href: modulo9_quarto.qmd
             text: "Modulo 9 – Report automatici con Quarto"
+      - href: consegna.qmd
+        text: "Prova finale"
       - href: valutazione.qmd
         text: Valutazione
     right:
