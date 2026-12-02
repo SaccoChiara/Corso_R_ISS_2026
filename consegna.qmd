@@ -1,12 +1,7 @@
 ---
 title: "Prova finale"
-subtitle: "Corso base di R – Istituto Superiore di Sanità, dicembre 2026"
-lang: it
-format:
-  html:
-    embed-resources: true
-    toc: true
-editor: source
+toc-title: "In questa pagina"
+page-layout: full
 ---
 
 ## Contesto
