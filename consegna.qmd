@@ -1,0 +1,74 @@
+---
+title: "Prova finale"
+subtitle: "Corso base di R – Istituto Superiore di Sanità, dicembre 2026"
+lang: it
+format:
+  html:
+    embed-resources: true
+    toc: true
+editor: source
+---
+
+## Contesto
+
+Il 26 giugno 2025, dopo una cena di fine anno scolastico, molti
+partecipanti si sono ammalati di gastroenterite. È stata condotta
+un'indagine di coorte su tutti i partecipanti.
+
+## Obiettivo
+Scarica questa cartella e estrai il contenuto nel tuo desktop.
+Il tuo obiettivo è **ricreare da zero, con un documento Quarto, il report
+`report_tiramisu.docx`** che trovi in questa cartella, [clicca qui](materiali_prova.zip). 
+Il tuo report
+deve contenere lo stesso testo, gli stessi numeri, la stessa tabella e lo
+stesso grafico. Non serve che la grafica sia identica al millimetro: conta
+che i numeri siano giusti e che il codice funzioni dall'inizio alla fine.
+
+**Tempo a disposizione:** 2 ore. Puoi usare i materiali del corso,
+l'EpiRhandbook e l'help di R.
+
+## Descrizione dei dati
+
+Nella sottocartella `dati` trovi due file:
+
+| File | Contenuto |
+|------|-----------|
+| `partecipanti.csv` | Un partecipante per riga: codice, sesso, età, se si è ammalato e data di esordio dei sintomi |
+| `questionario_alimenti.xlsx` | Un partecipante per riga: codice e alimenti consumati alla cena (1 = sì, 0 = no, 9 = non ricorda). `porzioni_tiramisu` è il numero di porzioni (3 = tre o più) |
+
+## Cosa devi fare
+
+1. **Organizza il lavoro.** Crea un progetto RStudio nella cartella scaricata e
+un nuovo documento Quarto.
+2. **Importa** i due file.
+3. **Pulisci i dati.** Esplora i dati (ad esempio con `tabyl()`) per
+   trovare i problemi, e fai attenzione ai seguenti punti
+   - Duplicati;
+   - Codifica dei valori mancanti;
+   - Classe delle variabili;
+   - Gestione delle modalità delle variabili.
+4. **Unisci** i due file con il codice del partecipante. Attenzione: la
+   variabile del codice non ha lo stesso nome nei due file.
+5. **Ricrea il grafico**: la curva epidemica dei casi per data di esordio.
+6. **Ricrea la tabella** dei tassi di attacco per alimento.
+7. **Scrivi il testo**, inserendo i numeri con il codice R in linea
+   (`` `r ...` ``) e non a mano.
+8. **Renderizza** il documento in Word (`format: docx`), senza mostrare
+   il codice nel report.
+
+## Cosa consegnare
+
+Salva il file quarto come `report_NOME_COGNOME.qmd`.  Invia via mail 
+il file `.qmd` e il report `.docx` prodotti a `chiara.sacco@iss.it` specificando
+come oggetto "Valutazione Corso R".
+
+## Suggerimenti
+
+- Lavora per passi: prima fai funzionare importazione e pulizia in un
+  blocco di codice, controlla il risultato, poi passa al join e così via.
+- Dopo ogni passaggio controlla il numero di righe: quanti partecipanti
+  hai? Quanti sono rimasti dopo il join?
+- Dentro `summarise()`, `sum()` applicato a una condizione conta le righe
+  in cui la condizione è vera: per esempio `sum(esposto == 1)` conta gli
+  esposti e `sum(esposto == 1 & malato == "Sì")` i casi tra gli esposti.
+- Se rimani bloccato su un passaggio, vai avanti con il successivo.
