@@ -1208,6 +1208,10 @@ cat("label_percent() modifica i valori dei dati?", longmcq(opts))
 Sopra l'area di prova, crea una nuova sezione (**Ctrl+Shift+R**) che si
 chiamerà "Percentuali".
 
+Nell'area di prova, riprendi il grafico realizzato in precedenza, che mostra le percentuali. Aggiungi una didascalia dinamica (utilizzando `caption` all'interno di `labs` e la funzione `paste0`) che riporti il numero di persone vaccinate.
+Successivamente, sempre nell'area di prova, crea un secondo grafico che riporti nella didascalia sia il numero di persone vaccinate sia, su una nuova riga (utilizzando `"\n"`), il numero di persone con HIV.
+Infine, nella sezione "Percentuali", prima dell'area di prova, riproduci lo stesso grafico aggiungendo alla didascalia una terza riga che riporti la data di creazione del grafico, utilizzando la funzione `Sys.Date()`.
+
 <details>
 
 <summary style="text-decoration: underline; color: darkgreen;">
@@ -1219,8 +1223,7 @@ suggerimento
 
 </br>
 
-Costruisci il testo della didascalia un pezzo alla volta, provando ogni
-passaggio in console.
+Costruisci il testo della didascalia un pezzo alla volta.
 
 1.  `paste0()` attacca uno dopo l'altro tutti i pezzi che gli dai,
     separati da virgole. I pezzi possono essere testo, scritto tra
@@ -1235,13 +1238,10 @@ passaggio in console.
     (ogni `TRUE` vale 1, ogni `FALSE` vale 0). `na.rm = TRUE` ignora gli
     eventuali valori mancanti, che altrimenti darebbero come risultato
     `NA`.
-3.  Per la data di oggi usa `Sys.Date()`.
-4.  Per andare a capo aggiungi `"\n"` dentro `paste0()`, come un pezzo
+3.  Per andare a capo aggiungi `"\n"` dentro `paste0()`, come un pezzo
     di testo qualsiasi: tra virgolette e separato dagli altri con le
-    virgole. In console vedrai `\n` scritto così: è normale, nel grafico
-    andrà a capo.
-5.  Unisci le tre righe in un'unica `paste0()` e, quando il risultato in
-    console ti convince, assegnalo a `caption` dentro `labs()`.
+    virgole.
+4.  Unisci le tre righe in un'unica `paste0()`.
 
 </br>
 
@@ -1257,7 +1257,6 @@ passaggio in console.
 
 </br>
 
-Prima riga: il numero di vaccinati.
 
 ```{r}
 #| echo: true
