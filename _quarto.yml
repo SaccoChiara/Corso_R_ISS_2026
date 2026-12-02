@@ -16,16 +16,21 @@ project:
     - modulo7_trasformazione_e_integrazione.qmd
     - modulo8_altri_grafici.qmd
     - modulo9_quarto.qmd
+    - consegna.qmd
     - valutazione.qmd
     - licenza.qmd
-  # prima di ogni render crea lo zip dei materiali per gli studenti
-  pre-render: crea_zip_materiali.R
+  # prima di ogni render crea gli zip per gli studenti
+  # (con piu' script si usa un elenco, uno per riga con il trattino)
+  pre-render:
+    - crea_zip_materiali.R          # materiali del corso
+    - crea_zip_materiali_prova.R    # materiali della prova finale
   # dopo ogni render toglie le copie di conflitto create da OneDrive
   post-render: pulisci_copie_conflitto.R
   resources:
     - webex.css
     - webex.js
     - materiali_corso_R.zip   # scaricabile da "Prepararsi al corso"
+    - materiali_prova.zip     # scaricabile da "Prova finale" (consegna.qmd)
     - immagini/*.png          # i loghi in alto su ogni pagina (loghi.html)
     - documenti/*.pdf         # programma del corso, linkato dalla home
 

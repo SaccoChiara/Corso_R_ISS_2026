@@ -20,6 +20,7 @@
 !/webex.css
 !/webex.js
 !/crea_zip_materiali.R
+!/crea_zip_materiali_prova.R
 !/pulisci_copie_conflitto.R
 !/loghi.html
 !/documenti/
@@ -30,6 +31,7 @@
 !/dati.qmd
 !/licenza.qmd
 !/valutazione.qmd
+!/consegna.qmd
 !/modulo1_intro.qmd
 !/modulo2_data_cleaning.qmd
 !/modulo3_data_cleaning_avanzato.qmd
@@ -40,6 +42,10 @@
 !/modulo8_altri_grafici.qmd
 !/modulo9_quarto.qmd
 !/immagini/
+
+# --- materiale della prova finale (lo zip viene creato dal render;
+#     la soluzione in prova_finale/ resta fuori)
+!/materiali_prova/
 
 # --- materiale per gli studenti (lo zip viene creato dal render)
 !/materiali_corso_R/
