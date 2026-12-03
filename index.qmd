@@ -62,6 +62,12 @@ corso](documenti/programma_corso_R.pdf){target="_blank"}.
 
 : {tbl-colwidths="[20,40,40]"}
 
+## Presentazioni
+
+Le presentazioni dei moduli sono disponibili in PDF:
+[scarica le presentazioni](presentazioni_corso_R.zip).
+
+
 ## Gli script del corso
 
 Durante la settimana scriverai quattro script, che salverai nella

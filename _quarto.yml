@@ -24,6 +24,7 @@ project:
   pre-render:
     - crea_zip_materiali.R          # materiali del corso
     - crea_zip_materiali_prova.R    # materiali della prova finale
+    - crea_zip_presentazioni.R      # PDF delle presentazioni
   # dopo ogni render toglie le copie di conflitto create da OneDrive
   post-render: pulisci_copie_conflitto.R
   resources:
@@ -31,6 +32,7 @@ project:
     - webex.js
     - materiali_corso_R.zip   # scaricabile da "Prepararsi al corso"
     - materiali_prova.zip     # scaricabile da "Prova finale" (consegna.qmd)
+    - presentazioni_corso_R.zip   # PDF delle presentazioni
     - immagini/*.png          # i loghi in alto su ogni pagina (loghi.html)
     - documenti/*.pdf         # programma del corso, linkato dalla home
 
