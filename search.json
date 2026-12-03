@@ -560,6 +560,13 @@
     "text": "Programma del corso\nOgni giornata ha due moduli, uno la mattina e uno il pomeriggio. Ogni modulo prevede una breve lezione (30 minuti), una dimostrazione dal vivo in R (15 minuti) e un’esercitazione individuale (90 minuti), seguita da una discussione insieme. Dal secondo giorno, la mattina si apre con la discussione degli argomenti del giorno precedente.\nIl programma completo dell’evento, con gli orari e i docenti, è disponibile in PDF: scarica il programma del corso.\n\n\n\n\n\n\n\n\nGiorno\nMattina\nPomeriggio\n\n\n\n\nLunedì 30 novembre\nModulo 1 – Importazione ed esplorazione dei dati\nModulo 2 – Pulizia e preparazione dei dati\n\n\nMartedì 1 dicembre\nModulo 3 – Pulizia dei dati: approfondimento\nModulo 4 – Tabelle e aggregazione dei dati\n\n\nMercoledì 2 dicembre\nModulo 5 – Grafici con ggplot2 (parte 1)\nModulo 6 – Grafici con ggplot2 (parte 2)\n\n\nGiovedì 3 dicembre\nModulo 7 – Trasformazione e integrazione dei dati\nModulo 8 – Altri grafici\n\n\nVenerdì 4 dicembre\nModulo 9 – Report automatici con Quarto\nVerifica dell’apprendimento: un breve report in R a partire da un nuovo dataframe"
   },
   {
+    "objectID": "index.html#presentazioni",
+    "href": "index.html#presentazioni",
+    "title": "Corso base di R per la gestione e analisi dei dati",
+    "section": "Presentazioni",
+    "text": "Presentazioni\nLe presentazioni dei moduli sono disponibili in PDF: scarica le presentazioni."
+  },
+  {
     "objectID": "index.html#gli-script-del-corso",
     "href": "index.html#gli-script-del-corso",
     "title": "Corso base di R per la gestione e analisi dei dati",
