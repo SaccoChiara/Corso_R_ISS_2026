@@ -64,7 +64,7 @@ corso](documenti/programma_corso_R.pdf){target="_blank"}.
 
 ## Presentazioni
 
-Le presentazioni dei moduli sono disponibili in PDF:
+Le presentazioni in PDF dei moduli sono disponibili:
 [scarica le presentazioni](presentazioni_corso_R.zip).
 
 
